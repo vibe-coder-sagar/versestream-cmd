@@ -1,13 +1,16 @@
-param(
-    [string]$Version = "",
-    [string]$InstallDir = "",
-    [switch]$Force,
-    [switch]$DryRun,
-    [switch]$NoModifyPath,
-    [switch]$Uninstall,
-    [switch]$Help
-)
+# VerseStream Installer - iex compatible (no param block)
+# Usage: irm https://raw.githubusercontent.com/VibeCoderSagar/VerseStream/main/install.ps1 | iex
+# Or:    irm ... | iex  (with env vars: $env:VS_VERSION, $env:VS_INSTALL_DIR, $env:VS_FORCE, $env:VS_UNINSTALL)
 
+if (-not (Get-Variable -Name 'Version' -Scope Script -ErrorAction SilentlyContinue)) {
+    $Version      = if ($env:VS_VERSION)     { $env:VS_VERSION }     else { "" }
+    $InstallDir   = if ($env:VS_INSTALL_DIR) { $env:VS_INSTALL_DIR } else { "" }
+    $Force        = [bool]($env:VS_FORCE)
+    $DryRun       = [bool]($env:VS_DRYRUN)
+    $NoModifyPath = [bool]($env:VS_NO_PATH)
+    $Uninstall    = [bool]($env:VS_UNINSTALL)
+    $Help         = [bool]($env:VS_HELP)
+}
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 try {
