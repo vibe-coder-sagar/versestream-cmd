@@ -1,4 +1,4 @@
-﻿use std::path::{Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const STAGED_BINARY_FILENAME: &str = ".versestream_update_staged.exe";
@@ -32,7 +32,7 @@ impl InstallationEnvironment {
                 Some("This installation is managed by Scoop. Run: scoop update versestream")
             }
             Self::Termux => Some(
-                "Android / Termux update: run 'curl -fsSL https://raw.githubusercontent.com/VibeCoderSagar/VerseStream/main/install.sh | bash'",
+                "Android / Termux update: run 'curl -fsSL https://raw.githubusercontent.com/VibeCoderSagar/versestream-cmd/main/install.sh | bash'",
             ),
             Self::Flatpak => Some("Running inside Flatpak. Update via: flatpak update"),
             Self::Snap => Some("Running inside Snap. Update via: sudo snap refresh versestream"),
