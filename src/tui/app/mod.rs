@@ -424,6 +424,10 @@ impl App {
                     );
                 }
             }
+        } else {
+            // Seed a default public IPTV playlist on first run so Live TV works out of the box.
+            self.state.tv_playlists = vec!["https://iptv-org.github.io/iptv/index.m3u".to_string()];
+            self.save_tv_playlists();
         }
     }
 
