@@ -1,6 +1,6 @@
 ﻿use super::artifact::{Release, ReleaseAsset};
 
-pub const OWNER: &str = "VibeCoderSagar";
+pub const OWNER: &str = "vibe-coder-sagar";
 pub const REPOSITORY: &str = "versestream-cmd";
 
 pub fn release_tag_url(tag: &str) -> String {

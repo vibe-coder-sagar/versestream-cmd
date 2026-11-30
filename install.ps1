@@ -1,5 +1,5 @@
 # VerseStream Installer - iex compatible (no param block)
-# Usage: irm https://raw.githubusercontent.com/VibeCoderSagar/versestream-cmd/main/install.ps1 | iex
+# Usage: irm https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.ps1 | iex
 # Or:    irm ... | iex  (with env vars: $env:VS_VERSION, $env:VS_INSTALL_DIR, $env:VS_FORCE, $env:VS_UNINSTALL)
 
 if (-not (Get-Variable -Name 'Version' -Scope Script -ErrorAction SilentlyContinue)) {
@@ -23,7 +23,7 @@ Set-StrictMode -Version Latest
 
 $AppName = "VerseStream"
 $BinName = "VerseStream.exe"
-$Repo = "VibeCoderSagar/versestream-cmd"
+$Repo = "vibe-coder-sagar/versestream-cmd"
 $DefaultInstallDir = Join-Path $env:LOCALAPPDATA "Programs\VerseStream\bin"
 
 if ($Help) {
@@ -31,7 +31,7 @@ if ($Help) {
 VerseStream Installer (Windows PowerShell)
 
 USAGE:
-    irm https://raw.githubusercontent.com/VibeCoderSagar/versestream-cmd/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.ps1 | iex
     .\install.ps1 [OPTIONS]
 
 OPTIONS:

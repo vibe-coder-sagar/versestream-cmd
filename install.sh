@@ -3,7 +3,7 @@ set -euo pipefail
 
 APP_NAME="VerseStream"
 BIN_NAME="VerseStream"
-REPO="VibeCoderSagar/versestream-cmd"
+REPO="vibe-coder-sagar/versestream-cmd"
 DEFAULT_INSTALL_DIR="$HOME/.local/bin"
 
 VERSION=""
@@ -60,7 +60,7 @@ while [ $# -gt 0 ]; do
 VerseStream Installer
 
 USAGE:
-    curl -fsSL https://raw.githubusercontent.com/VibeCoderSagar/versestream-cmd/main/install.sh | bash -s -- [OPTIONS]
+    curl -fsSL https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.sh | bash -s -- [OPTIONS]
     ./install.sh [OPTIONS]
 
 OPTIONS:

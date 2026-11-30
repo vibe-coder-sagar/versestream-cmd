@@ -153,32 +153,32 @@ mod tests {
             assets: vec![
                 ReleaseAsset {
                     name: "VerseStream_macOS_Universal.tar.gz".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/VerseStream_macOS_Universal.tar.gz".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/VerseStream_macOS_Universal.tar.gz".to_string(),
                     size: Some(15_000_000),
                 },
                 ReleaseAsset {
                     name: "VerseStream_Linux_x64.tar.gz".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Linux_x64.tar.gz".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Linux_x64.tar.gz".to_string(),
                     size: Some(12_000_000),
                 },
                 ReleaseAsset {
                     name: "VerseStream_Linux_arm64.tar.gz".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Linux_arm64.tar.gz".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Linux_arm64.tar.gz".to_string(),
                     size: Some(11_500_000),
                 },
                 ReleaseAsset {
                     name: "VerseStream_Windows_x64.zip".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Windows_x64.zip".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Windows_x64.zip".to_string(),
                     size: Some(13_000_000),
                 },
                 ReleaseAsset {
                     name: "VerseStream_Windows_arm64.zip".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Windows_arm64.zip".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/VerseStream_Windows_arm64.zip".to_string(),
                     size: Some(12_500_000),
                 },
                 ReleaseAsset {
                     name: "SHA256SUMS".to_string(),
-                    download_url: "https://github.com/VibeCoderSagar/versestream-cmd/releases/download/v0.1.13/SHA256SUMS".to_string(),
+                    download_url: "https://github.com/vibe-coder-sagar/versestream-cmd/releases/download/v0.1.13/SHA256SUMS".to_string(),
                     size: Some(512),
                 },
             ],
