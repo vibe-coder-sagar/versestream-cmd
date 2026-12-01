@@ -138,6 +138,10 @@ static SEL_H3_H4: LazyLock<Selector> = LazyLock::new(|| Selector::parse("h3, h4"
 static SEL_H5_A: LazyLock<Selector> = LazyLock::new(|| Selector::parse("h5 > a[href]").unwrap());
 static SEL_MOD_MOVIE_BTN: LazyLock<Selector> =
     LazyLock::new(|| Selector::parse("a.maxbutton-download-links[href]").unwrap());
+static SEL_MULTI_SEASON_OPT: LazyLock<Selector> =
+    LazyLock::new(|| Selector::parse("select.cinejoy-season-select option").unwrap());
+static SEL_MULTI_EP_DATA: LazyLock<Selector> =
+    LazyLock::new(|| Selector::parse("[data-season][data-episode]").unwrap());
 static SEL_MOD_SERIES_BTN: LazyLock<Selector> = LazyLock::new(|| {
     Selector::parse(
         "a.maxbutton-episode-links[href], a.maxbutton-g-drive[href], a.maxbutton-af-download[href]",
@@ -491,7 +495,7 @@ impl CloudStreamClient {
                         })
                         .collect::<Vec<_>>()
                 };
-                for (s, raw_link) in btns.into_iter().take(6) {
+                for (s, raw_link) in dedup_season_links(btns).into_iter().take(15) {
                     let mut link = raw_link;
                     if !link.contains("fastdlserver") && link.contains("?id=") {
                         if let Some(decoded) =
@@ -530,7 +534,7 @@ impl CloudStreamClient {
                         })
                         .collect::<Vec<_>>()
                 };
-                for (s, link) in btns.into_iter().take(6) {
+                for (s, link) in dedup_season_links(btns).into_iter().take(15) {
                     if let Ok(sub_html) = self.fetch_text(&link).await {
                         let sub_doc = Html::parse_document(&sub_html);
                         let mut ep = 1usize;
@@ -556,7 +560,7 @@ impl CloudStreamClient {
                         })
                         .collect::<Vec<_>>()
                 };
-                for (s, raw_link) in btns.into_iter().take(6) {
+                for (s, raw_link) in dedup_season_links(btns).into_iter().take(15) {
                     let link = if let Some(b64) = raw_link.split("url=").nth(1) {
                         decode_base64_str(b64).unwrap_or(raw_link)
                     } else {
@@ -603,7 +607,7 @@ impl CloudStreamClient {
                     }
                     out
                 };
-                for (s, link) in btns.into_iter().take(6) {
+                for (s, link) in dedup_season_links(btns).into_iter().take(15) {
                     if let Ok(sub_html) = self.fetch_text(&link).await {
                         let sub_doc = Html::parse_document(&sub_html);
                         let mut ep = 1usize;
@@ -619,8 +623,47 @@ impl CloudStreamClient {
                 }
             }
             CloudStreamKind::Multimovies => {
-                // Default 1 season, 1 episode placeholder if series
-                season_eps.entry(1).or_default().insert(1, ());
+                let doc = Html::parse_document(html);
+                for opt in doc.select(&SEL_MULTI_SEASON_OPT) {
+                    let val = opt.value().attr("value").unwrap_or("").trim();
+                    let text = opt.text().collect::<String>();
+                    if let Ok(s) = val.parse::<usize>()
+                        && s > 0
+                    {
+                        let ep_count = text
+                            .split('·')
+                            .nth(1)
+                            .and_then(|part| {
+                                part.split_whitespace()
+                                    .find_map(|w| w.parse::<usize>().ok())
+                            })
+                            .unwrap_or(0);
+                        if ep_count > 0 {
+                            let entry = season_eps.entry(s).or_default();
+                            for ep in 1..=ep_count {
+                                entry.insert(ep, ());
+                            }
+                        } else {
+                            season_eps.entry(s).or_default().insert(1, ());
+                        }
+                    }
+                }
+                for el in doc.select(&SEL_MULTI_EP_DATA) {
+                    if let (Some(s_str), Some(e_str)) =
+                        (el.value().attr("data-season"), el.value().attr("data-episode"))
+                        && let (Ok(s), Ok(e)) = (
+                            s_str.trim().parse::<usize>(),
+                            e_str.trim().parse::<usize>(),
+                        )
+                        && s > 0
+                        && e > 0
+                    {
+                        season_eps.entry(s).or_default().insert(e, ());
+                    }
+                }
+                if season_eps.is_empty() {
+                    season_eps.entry(1).or_default().insert(1, ());
+                }
             }
         }
 
@@ -913,12 +956,23 @@ impl CloudStreamClient {
                 }
             }
             CloudStreamKind::Multimovies => {
+                let target_html = if season > 0 && episode > 0 {
+                    let base_page = page_url
+                        .split("/season/")
+                        .next()
+                        .unwrap_or(&page_url)
+                        .trim_end_matches('/');
+                    let ep_url = format!("{base_page}/season/{season}/episode/{episode}");
+                    self.fetch_text(&ep_url).await.unwrap_or_else(|_| html.clone())
+                } else {
+                    html.clone()
+                };
                 // 1) Try watchConfig.initialServers
-                if let Some(pos) = html.find("watchConfig")
-                    && let Some(arr_start) = html[pos..].find('[')
-                    && let Some(arr_end) = html[pos + arr_start..].find(']')
+                if let Some(pos) = target_html.find("watchConfig")
+                    && let Some(arr_start) = target_html[pos..].find('[')
+                    && let Some(arr_end) = target_html[pos + arr_start..].find(']')
                 {
-                    let slice = &html[pos + arr_start..=pos + arr_start + arr_end];
+                    let slice = &target_html[pos + arr_start..=pos + arr_start + arr_end];
                     if let Ok(servers) = serde_json::from_str::<Vec<serde_json::Value>>(slice) {
                         for srv in servers {
                             if let Some(u) = srv.get("url").and_then(|v| v.as_str()) {
@@ -933,7 +987,7 @@ impl CloudStreamClient {
                 }
                 // 2) Try DooPlay player options
                 let opts = {
-                    let doc = Html::parse_document(&html);
+                    let doc = Html::parse_document(&target_html);
                     doc.select(&SEL_DOOPLAY_OPT)
                         .filter_map(|el| {
                             let post = el.value().attr("data-post")?.to_string();
@@ -1344,4 +1398,11 @@ fn infer_host_label(url: &str) -> String {
     } else {
         "Direct".to_string()
     }
+}
+
+fn dedup_season_links(btns: Vec<(usize, String)>) -> Vec<(usize, String)> {
+    let mut seen_seasons = HashSet::new();
+    btns.into_iter()
+        .filter(|(s, _)| seen_seasons.insert(*s))
+        .collect()
 }
