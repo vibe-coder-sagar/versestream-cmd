@@ -449,6 +449,8 @@ impl InstalledAddon {
     pub const SCPLUS_MANIFEST: &'static str = "https://scplus.duckdns.org/manifest.json";
     pub const STREAMING_CATALOGS_MANIFEST: &'static str =
         "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json";
+    pub const BHARAT_BINGE_MANIFEST: &'static str =
+        "https://bharat-binge.semi-column.workers.dev/manifest.json";
 
     pub fn cinemeta_default() -> Self {
         Self {
@@ -531,6 +533,24 @@ impl InstalledAddon {
             provides_meta: false,
             provides_stream: false,
             id_prefixes: vec!["tt".to_string()],
+            types: vec!["movie".to_string(), "series".to_string()],
+        }
+    }
+
+    pub fn bharat_binge_default() -> Self {
+        Self {
+            manifest_url: Self::BHARAT_BINGE_MANIFEST.to_string(),
+            name: "Bharat Binge".to_string(),
+            version: Some("1.0.0".to_string()),
+            description: Some(
+                "Discover Indian content - Top 10 charts from Netflix, Prime Video, ZEE5, JioHotstar + Hindi, Tamil, Telugu & more regional catalogs"
+                    .to_string(),
+            ),
+            enabled: true,
+            provides_catalog: true,
+            provides_meta: true,
+            provides_stream: false,
+            id_prefixes: vec!["tt".to_string(), "tmdb:".to_string()],
             types: vec!["movie".to_string(), "series".to_string()],
         }
     }

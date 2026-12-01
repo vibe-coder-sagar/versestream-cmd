@@ -332,6 +332,7 @@ pub fn load_addons() -> Vec<InstalledAddon> {
         InstalledAddon::cncverse_default(),
         InstalledAddon::scplus_default(),
         InstalledAddon::streaming_catalogs_default(),
+        InstalledAddon::bharat_binge_default(),
     ] {
         if !list
             .iter()
