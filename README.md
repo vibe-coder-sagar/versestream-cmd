@@ -1,6 +1,6 @@
 <div align="center">
 
-# MovieBox-TUI
+# VERSESTREAM
 
 **Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players.**
 
