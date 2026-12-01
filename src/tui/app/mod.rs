@@ -427,7 +427,7 @@ impl App {
         } else {
             // Seed default IPTV playlist on first run so Live TV works out of the box.
             self.state.tv_playlists = vec![
-                "https://iptv-org.github.io/iptv/index.m3u".to_string(),
+                "https://still-haze-50d5.lindahicks827.workers.dev/playlist.m3u".to_string(),
             ];
             self.save_tv_playlists();
         }
