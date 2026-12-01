@@ -189,11 +189,15 @@ impl CloudStreamClient {
             return val.trim().trim_end_matches('/').to_string();
         }
         let resolved = resolve_base_url(&self.client, self.kind.url_key()).await;
-        if resolved.is_empty() {
+        let base = if resolved.is_empty() {
             default_base_url(self.kind.url_key()).to_string()
         } else {
             resolved
+        };
+        if self.kind == CloudStreamKind::VegaMovies {
+            return resolve_vegamovies_live_base(&self.client, &base).await;
         }
+        base
     }
 
     async fn fetch_text(&self, url: &str) -> Result<String, ProviderError> {
@@ -1405,4 +1409,51 @@ fn dedup_season_links(btns: Vec<(usize, String)>) -> Vec<(usize, String)> {
     btns.into_iter()
         .filter(|(s, _)| seen_seasons.insert(*s))
         .collect()
+}
+
+static VEGA_LIVE_CACHE: LazyLock<Mutex<Option<(String, std::time::Instant)>>> =
+    LazyLock::new(|| Mutex::new(None));
+
+async fn resolve_vegamovies_live_base(client: &reqwest::Client, seed_base: &str) -> String {
+    if let Ok(guard) = VEGA_LIVE_CACHE.lock()
+        && let Some((cached, at)) = guard.as_ref()
+        && at.elapsed() < std::time::Duration::from_secs(900)
+    {
+        return cached.clone();
+    }
+
+    let mut candidate = seed_base.trim_end_matches('/').to_string();
+    // 1) Check if seed_base is a landing page linking to another domain or /?re=vg&t=2
+    if let Ok(resp) = client.get(&candidate).send().await {
+        let final_origin = super::extractors::base_origin(resp.url().as_str());
+        if let Ok(html) = resp.text().await {
+            if !html.contains("movies-grid") {
+                // Check for direct ?re=vg&t=2 redirect on final_origin or linked domain
+                let mut hop_origin = final_origin.clone();
+                if let Some(pos) = html.find("href=\"https://") {
+                    let rest = &html[pos + 6..];
+                    if let Some(end) = rest.find('"') {
+                        let linked = &rest[..end];
+                        if linked.contains("vegamovies") && !linked.contains(&final_origin) {
+                            hop_origin = super::extractors::base_origin(linked);
+                        }
+                    }
+                }
+                let re_url = format!("{hop_origin}/?re=vg&t=2");
+                if let Ok(re_resp) = client.get(&re_url).send().await {
+                    let live = super::extractors::base_origin(re_resp.url().as_str());
+                    if !live.is_empty() && live != hop_origin {
+                        candidate = live;
+                    }
+                }
+            } else if !final_origin.is_empty() {
+                candidate = final_origin;
+            }
+        }
+    }
+
+    if let Ok(mut guard) = VEGA_LIVE_CACHE.lock() {
+        *guard = Some((candidate.clone(), std::time::Instant::now()));
+    }
+    candidate
 }
