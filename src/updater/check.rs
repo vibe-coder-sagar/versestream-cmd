@@ -1,4 +1,4 @@
-﻿use super::artifact::{Release, ReleaseAsset};
+use super::artifact::{Release, ReleaseAsset};
 
 pub const OWNER: &str = "vibe-coder-sagar";
 pub const REPOSITORY: &str = "versestream-cmd";

@@ -401,7 +401,7 @@ elif [ "$OS" = "Linux" ]; then
             log_error "Prebuilt Linux ARM64 binaries require 64-bit userland (aarch64)."
             printf "\n  %bℹ%b To run on 32-bit Raspberry Pi OS, compile natively via cargo:\n" "$C_SAPPHIRE" "$C_RESET" >&2
             printf "    %bsudo apt update && sudo apt install -y pkg-config libssl-dev%b\n" "$C_BOLD" "$C_RESET" >&2
-            printf "    %bcargo install VerseStream --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
+            printf "    %bcargo install --git https://github.com/vibe-coder-sagar/versestream-cmd --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
             exit 1
         fi
         FILE="VerseStream_Linux_arm64.tar.gz"
@@ -522,19 +522,26 @@ fi
 
 download_files() {
     if ! curl -fsSL "$URL" -o "$TMP_DIR/$FILE"; then
-        if [ "$IS_TERMUX" -eq 1 ]; then
-            printf "\n" >&2
-            log_error "Failed to download $FILE."
-            printf "  %bℹ%b Precompiled native Android binaries are hosted starting from v0.1.17+.\n" "$C_SAPPHIRE" "$C_RESET" >&2
-            printf "  To install from source on Termux:\n" >&2
-            printf "    %bpkg install -y rust clang && cargo install VerseStream --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
-        fi
         return 1
     fi
     curl -fsSL "$CHECKSUM_URL" -o "$TMP_DIR/SHA256SUMS"
 }
 
-run_spinner "[2/4] Downloading $FILE" download_files || exit 1
+if ! run_spinner "[2/4] Downloading $FILE" download_files; then
+    log_warn "Precompiled archive $FILE not available for this release; checking cargo source install..."
+    if command -v cargo >/dev/null 2>&1; then
+        log_step "Building VerseStream from source via cargo..."
+        cargo install --git "https://github.com/$REPO" --locked && exit 0
+    fi
+    if [ "$IS_TERMUX" -eq 1 ]; then
+        printf "  To install from source on Termux:\n" >&2
+        printf "    %bpkg install -y rust clang && cargo install --git https://github.com/%s --locked%b\n\n" "$C_BOLD" "$REPO" "$C_RESET" >&2
+    else
+        printf "  To install from source (requires Rust/Cargo):\n" >&2
+        printf "    %bcargo install --git https://github.com/%s --locked%b\n\n" "$C_BOLD" "$REPO" "$C_RESET" >&2
+    fi
+    exit 1
+fi
 log_success "[2/4] Downloaded $FILE"
 
 verify_checksum() {
@@ -596,10 +603,10 @@ if [ "$DRY_RUN" -eq 0 ]; then
         fi
         if [ "$IS_TERMUX" -eq 1 ]; then
             printf "\n  %bℹ%b If Termux rejects the binary, install via cargo:\n" "$C_SAPPHIRE" "$C_RESET" >&2
-            printf "    %bpkg install -y rust clang && cargo install VerseStream --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
+            printf "    %bpkg install -y rust clang && cargo install --git https://github.com/vibe-coder-sagar/versestream-cmd --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
         elif [ "$OS" = "Linux" ] && { [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; }; then
             printf "\n  %bℹ%b If your Linux distribution kernel or environment rejects the binary, install via cargo:\n" "$C_SAPPHIRE" "$C_RESET" >&2
-            printf "    %bcargo install VerseStream --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
+            printf "    %bcargo install --git https://github.com/vibe-coder-sagar/versestream-cmd --locked%b\n\n" "$C_BOLD" "$C_RESET" >&2
         fi
         exit 1
     fi

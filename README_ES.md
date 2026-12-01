@@ -1,22 +1,13 @@
 <div align="center">
 
-# MovieBox-TUI
+# VerseStream
 
 **Interfaz de terminal para buscar, descargar y transmitir películas, series y TV en vivo mediante reproductores locales.**
 
 [ English ](README.md) • [ বাংলা ](README_BN.md) • [ हिन्दी ](README_HI.md) • [ Español ](README_ES.md)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/mesamirh/MovieBox-Tui/ci.yml?branch=main&label=CI&logo=github&style=flat)](https://github.com/mesamirh/MovieBox-Tui/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/moviebox-tui.svg?logo=rust&style=flat)](https://crates.io/crates/moviebox-tui)
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg?style=flat)](#licencia)
-[![Telegram](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/getfromme)
 </div>
-
-[moviebox-tui-walkthrough.webm](https://github.com/user-attachments/assets/7554a7e5-6ff5-49ec-9d87-f821ea99950e)
-
-## Patrocinadores
-
-¿Quieres mostrar tu marca o producto aquí? Escribe a [et6253013@gmail.com](mailto:et6253013@gmail.com).
 
 ## Características
 
@@ -34,36 +25,22 @@
 
 - **Reproductor multimedia:** `mpv`, `VLC` o `IINA` (macOS) / cualquier reproductor de video externo (Android).
 - **Pósters:** Terminal con soporte Sixel, Kitty o iTerm2 (Ghostty, Kitty, WezTerm, iTerm2, foot, Windows Terminal v1.22+).
-- **Descargas DASH:** `yt-dlp` y `ffmpeg` (requeridos solo para descargas DASH de MovieBox).
+- **Descargas DASH:** `yt-dlp` y `ffmpeg` (requeridos solo para descargas DASH de VerseStream).
 
 ## Instalación
 
 ### macOS y Linux
 
-Si tienes [Homebrew](https://brew.sh/) en macOS:
-```bash
-brew tap mesamirh/moviebox-tui https://github.com/mesamirh/MovieBox-Tui
-brew install moviebox-tui
-```
-
-> **Nota:** Si Homebrew solicita verificación de tap en la instalación inicial, ejecuta `brew trust mesamirh/moviebox-tui`.
-
 Instalación directa mediante Terminal (macOS y Linux, sin necesidad de gestor de paquetes):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.sh | bash
 ```
 
 ### Windows
 
-Si tienes [Scoop](https://scoop.sh/) (recomendado):
-```powershell
-scoop bucket add moviebox https://github.com/mesamirh/MovieBox-Tui
-scoop install moviebox-tui
-```
-
 Instalación directa mediante PowerShell (sin necesidad de gestor de paquetes):
 ```powershell
-irm https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.ps1 | iex
 ```
 
 > **Aviso de SmartScreen:** Si Windows muestra *"Windows protegió su PC"*, haz clic en **Más información** → **Ejecutar de todas formas**.
@@ -73,7 +50,7 @@ irm https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1 | i
 Abre Termux y ejecuta:
 ```bash
 pkg update && pkg install -y curl tar termux-tools termux-am
-curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.sh | bash
 termux-setup-storage
 ```
 > [!IMPORTANT]
@@ -84,13 +61,13 @@ termux-setup-storage
 
 Desde crates.io:
 ```bash
-cargo install moviebox-tui --locked
+cargo install --git https://github.com/vibe-coder-sagar/versestream-cmd --locked
 ```
 
 Compilar desde el código fuente:
 ```bash
-git clone https://github.com/mesamirh/MovieBox-Tui.git
-cd MovieBox-Tui
+git clone https://github.com/vibe-coder-sagar/versestream-cmd.git
+cd versestream-cmd
 cargo build --release --locked
 ```
 
@@ -101,7 +78,7 @@ cargo build --release --locked
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
+gh attestation verify <archive-file> -R vibe-coder-sagar/versestream-cmd
 ```
 
 </details>
@@ -113,9 +90,7 @@ Vuelve a ejecutar el comando de instalación (`curl ... | bash` o `irm ... | iex
 
 O mediante gestor de paquetes:
 ```bash
-brew uninstall moviebox-tui     # Homebrew
-scoop uninstall moviebox-tui    # Scoop
-cargo uninstall moviebox-tui    # Cargo
+cargo uninstall versestream    # Cargo
 ```
 
 </details>
@@ -123,7 +98,7 @@ cargo uninstall moviebox-tui    # Cargo
 ## Inicio rápido
 
 ```bash
-moviebox-tui
+versestream
 ```
 
 - Escribe cualquier título para buscar, presiona `Enter` para reproducir.
@@ -131,13 +106,13 @@ moviebox-tui
 
 ## Documentación
 
-Las guías completas y referencias de arquitectura están disponibles en [**mesamirh.github.io/MovieBox-Tui**](https://mesamirh.github.io/MovieBox-Tui/) o en el directorio [`docs/`](docs/):
+Las guías completas y referencias de arquitectura están disponibles en [**github.com/vibe-coder-sagar/versestream-cmd**](https://github.com/vibe-coder-sagar/versestream-cmd/tree/main/docs) o en el directorio [`docs/`](docs/):
 
 | Guía | Descripción |
 | :--- | :--- |
 | [Teclado y Controles](docs/controls.md) | Atajos de teclado, navegación vim, búsqueda y comandos |
 | [Configuración](docs/config.md) | Opciones de configuración, personalización de temas y variables de entorno |
-| [Proveedores de Contenido](docs/providers.md) | Scrapers nativos (MovieBox, 4KHDHub, Dramachi, BDIX) |
+| [Proveedores de Contenido](docs/providers.md) | Scrapers nativos (VerseStream, 4KHDHub, BollyFlix, MoviesDrive, Moviesmod, VegaMovies, Multimovies, Dramachi, BDIX) |
 | [Complementos de Stremio](docs/addons-mode.md) | Instalación de addons comunitarios, URLs de manifiestos y resolución de streams |
 | [Reproductores Multimedia](docs/players.md) | Detección de reproductores, opciones de inicio y aceleración por hardware |
 | [TV en vivo e IPTV](docs/tv-mode.md) | Importación de listas M3U, búsqueda de canales y streaming en vivo |
@@ -147,11 +122,11 @@ Las guías completas y referencias de arquitectura están disponibles en [**mesa
 
 Cualquier contribución es bienvenida. Revisa [CONTRIBUTING.md](CONTRIBUTING.md) antes de enviar pull requests.
 
-Reporta errores o sugiere nuevas funciones a través de [GitHub Issues](https://github.com/mesamirh/MovieBox-Tui/issues).
+Reporta errores o sugiere nuevas funciones a través de [GitHub Issues](https://github.com/vibe-coder-sagar/versestream-cmd/issues).
 
 ## Privacidad
 
-MovieBox-TUI contiene cero telemetría, análisis o seguimiento de usuarios. Todo el historial de búsqueda, marcadores y archivos de configuración permanecen estrictamente en tu sistema de archivos local.
+VerseStream contiene cero telemetría, análisis o seguimiento de usuarios. Todo el historial de búsqueda, marcadores y archivos de configuración permanecen estrictamente en tu sistema de archivos local.
 
 ## Licencia
 

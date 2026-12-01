@@ -1,22 +1,13 @@
 <div align="center">
 
-# MovieBox-TUI
+# VerseStream
 
 **स्थानीय मीडिया प्लेयर से फिल्में, टीवी शो और लाइव टीवी सर्च करने, डाउनलोड और स्ट्रीम करने का टर्मिनल इंटरफेस।**
 
 [ English ](README.md) • [ বাংলা ](README_BN.md) • [ हिन्दी ](README_HI.md) • [ Español ](README_ES.md)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/mesamirh/MovieBox-Tui/ci.yml?branch=main&label=CI&logo=github&style=flat)](https://github.com/mesamirh/MovieBox-Tui/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/moviebox-tui.svg?logo=rust&style=flat)](https://crates.io/crates/moviebox-tui)
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg?style=flat)](#license)
-[![Telegram](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/getfromme)
 </div>
-
-[moviebox-tui-walkthrough.webm](https://github.com/user-attachments/assets/7554a7e5-6ff5-49ec-9d87-f821ea99950e)
-
-## प्रायोजक (Sponsors)
-
-यहाँ अपना ब्रांड या प्रोडक्ट दिखाने के लिए [et6253013@gmail.com](mailto:et6253013@gmail.com) पर संपर्क करें।
 
 ## खास फीचर्स
 
@@ -34,36 +25,22 @@
 
 - **मीडिया प्लेयर:** `mpv`, `VLC`, या `IINA` (macOS) / कोई भी बाहरी वीडियो प्लेयर (Android)।
 - **पोस्टर:** Sixel, Kitty, या iTerm2 सपोर्ट वाला टर्मिनल (Ghostty, Kitty, WezTerm, iTerm2, foot, Windows Terminal v1.22+)।
-- **DASH डाउनलोड:** `yt-dlp` और `ffmpeg` (केवल MovieBox DASH डाउनलोड के लिए आवश्यक)।
+- **DASH डाउनलोड:** `yt-dlp` और `ffmpeg` (केवल VerseStream DASH डाउनलोड के लिए आवश्यक)।
 
 ## इंस्टॉलेशन
 
 ### macOS और Linux
 
-यदि आपके पास macOS पर [Homebrew](https://brew.sh/) है:
-```bash
-brew tap mesamirh/moviebox-tui https://github.com/mesamirh/MovieBox-Tui
-brew install moviebox-tui
-```
-
-> **नोट:** पहली बार इंस्टॉल करते समय यदि Homebrew वेरिफिकेशन मांगे, तो `brew trust mesamirh/moviebox-tui` चलाएं।
-
 टर्मिनल से सीधे इंस्टॉल (macOS और Linux, किसी पैकेज मैनेजर की आवश्यकता नहीं):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.sh | bash
 ```
 
 ### Windows
 
-यदि आपके पास [Scoop](https://scoop.sh/) है (अनुशंसित):
-```powershell
-scoop bucket add moviebox https://github.com/mesamirh/MovieBox-Tui
-scoop install moviebox-tui
-```
-
 PowerShell स्क्रिप्ट से सीधे इंस्टॉल (किसी पैकेज मैनेजर की आवश्यकता नहीं):
 ```powershell
-irm https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.ps1 | iex
 ```
 
 > **SmartScreen प्रॉम्ट:** यदि Windows *"Windows protected your PC"* दिखाता है, तो **More info** → **Run anyway** पर क्लिक करें।
@@ -73,7 +50,7 @@ irm https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1 | i
 Termux खोलें और चलाएं:
 ```bash
 pkg update && pkg install -y curl tar termux-tools termux-am
-curl -fsSL https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vibe-coder-sagar/versestream-cmd/main/install.sh | bash
 termux-setup-storage
 ```
 > [!IMPORTANT]
@@ -84,13 +61,13 @@ termux-setup-storage
 
 crates.io से:
 ```bash
-cargo install moviebox-tui --locked
+cargo install --git https://github.com/vibe-coder-sagar/versestream-cmd --locked
 ```
 
 सोर्स कोड से:
 ```bash
-git clone https://github.com/mesamirh/MovieBox-Tui.git
-cd MovieBox-Tui
+git clone https://github.com/vibe-coder-sagar/versestream-cmd.git
+cd versestream-cmd
 cargo build --release --locked
 ```
 
@@ -101,7 +78,7 @@ cargo build --release --locked
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
+gh attestation verify <archive-file> -R vibe-coder-sagar/versestream-cmd
 ```
 
 </details>
@@ -113,9 +90,7 @@ gh attestation verify <archive-file> -R mesamirh/MovieBox-Tui
 
 या पैकेज मैनेजर से:
 ```bash
-brew uninstall moviebox-tui     # Homebrew
-scoop uninstall moviebox-tui    # Scoop
-cargo uninstall moviebox-tui    # Cargo
+cargo uninstall versestream    # Cargo
 ```
 
 </details>
@@ -123,7 +98,7 @@ cargo uninstall moviebox-tui    # Cargo
 ## शुरुआत कैसे करें
 
 ```bash
-moviebox-tui
+versestream
 ```
 
 - सर्च करने के लिए कोई भी टाइटल टाइप करें, प्ले करने के लिए `Enter` दबाएं।
@@ -131,13 +106,13 @@ moviebox-tui
 
 ## डॉक्यूमेंटेशन
 
-विस्तृत गाइड और आर्किटेक्चर संदर्भ [**mesamirh.github.io/MovieBox-Tui**](https://mesamirh.github.io/MovieBox-Tui/) पर या [`docs/`](docs/) डायरेक्टरी में उपलब्ध हैं:
+विस्तृत गाइड और आर्किटेक्चर संदर्भ [**github.com/vibe-coder-sagar/versestream-cmd**](https://github.com/vibe-coder-sagar/versestream-cmd/tree/main/docs) पर या [`docs/`](docs/) डायरेक्टरी में उपलब्ध हैं:
 
 | गाइड | विवरण |
 | :--- | :--- |
 | [कीबोर्ड और कंट्रोल्स](docs/controls.md) | कीबाइंडिंग्स, vim नेविगेशन, सर्च और शॉर्टकट्स |
 | [कॉन्फ़िगरेशन](docs/config.md) | सेटिंग्स, थीम कस्टमाइज़ेशन और कॉन्फ़िगरेशन विकल्प |
-| [कंटेंट प्रोवाइडर्स](docs/providers.md) | नेटिव स्क्रेपर्स (MovieBox, 4KHDHub, Dramachi, BDIX) |
+| [कंटेंट प्रोवाइडर्स](docs/providers.md) | नेटिव स्क्रेपर्स (VerseStream, 4KHDHub, BollyFlix, MoviesDrive, Moviesmod, VegaMovies, Multimovies, Dramachi, BDIX) |
 | [Stremio ऐड-ऑन्स](docs/addons-mode.md) | कम्युनिटी ऐड-ऑन इंस्टॉलेशन, मैनिफेस्ट URL और स्ट्रीम रेजोल्यूशन |
 | [हार्डवेयर प्लेयर्स](docs/players.md) | प्लेयर डिटेक्शन, लॉन्च ऑप्शंस और हार्डवेयर एक्सेलेरेशन |
 | [लाइव टीवी और IPTV](docs/tv-mode.md) | M3U प्लेलिस्ट इम्पोर्ट, चैनल सर्च और लाइव स्ट्रीमिंग |
@@ -147,11 +122,11 @@ moviebox-tui
 
 प्रोजेक्ट में योगदान का स्वागत है। पुल रिक्वेस्ट सबमिट करने से पहले [CONTRIBUTING.md](CONTRIBUTING.md) की समीक्षा करें।
 
-बग रिपोर्ट करने या नए फीचर का अनुरोध करने के लिए [GitHub Issues](https://github.com/mesamirh/MovieBox-Tui/issues) का उपयोग करें।
+बग रिपोर्ट करने या नए फीचर का अनुरोध करने के लिए [GitHub Issues](https://github.com/vibe-coder-sagar/versestream-cmd/issues) का उपयोग करें।
 
 ## गोपनीयता (Privacy)
 
-MovieBox-TUI में शून्य टेलीमेट्री, एनालिटिक्स या यूजर ट्रैकिंग है। सभी सर्च हिस्ट्री, बुकमार्क्स और कॉन्फ़िगरेशन फाइलें पूरी तरह से आपके स्थानीय फाइलसिस्टम पर ही रहती हैं।
+VerseStream में शून्य टेलीमेट्री, एनालिटिक्स या यूजर ट्रैकिंग है। सभी सर्च हिस्ट्री, बुकमार्क्स और कॉन्फ़िगरेशन फाइलें पूरी तरह से आपके स्थानीय फाइलसिस्टम पर ही रहती हैं।
 
 ## लाइसेंस
 

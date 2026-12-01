@@ -477,7 +477,7 @@ impl Default for AppState {
             overview_modal_content: String::new(),
             versestream_enabled: true,
             fourkhdhub_enabled: true,
-            dramachi_enabled: true,
+            dramachi_enabled: false,
             bollyflix_enabled: true,
             moviesdrive_enabled: true,
             moviesmod_enabled: true,
