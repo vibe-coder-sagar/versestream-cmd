@@ -28,7 +28,10 @@ impl App {
             }
 
             Action::AddonAddManifest(manifest_url) => {
-                let url = manifest_url.trim().to_string();
+                let mut url = manifest_url.trim().to_string();
+                if url.starts_with("stremio://") {
+                    url = format!("https://{}", &url["stremio://".len()..]);
+                }
                 if url.is_empty() {
                     return None;
                 }

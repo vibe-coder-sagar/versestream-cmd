@@ -250,8 +250,59 @@ pub async fn resolve_mirror_url(
         return Ok(vec![(current, "Direct".to_string(), Vec::new())]);
     }
 
-    // Last resort: follow redirects once or look for direct links on page
-    Ok(vec![(current, "Direct".to_string(), Vec::new())])
+    // Try fetching embed page and extracting direct .m3u8 / .mp4 / .mkv / .webm URLs
+    if let Ok(resp) = client
+        .get(&current)
+        .header("Referer", base_origin(&current))
+        .send()
+        .await
+    {
+        let final_url = resp.url().to_string();
+        if is_direct_media_url(&final_url) {
+            return Ok(vec![(final_url, "Direct".to_string(), Vec::new())]);
+        }
+        if let Ok(body) = resp.text().await {
+            let unescaped = body.replace("\\/", "/");
+            let mut extracted = Vec::new();
+            for ext in [".m3u8", ".mp4", ".mkv", ".webm"] {
+                let mut search_from = 0usize;
+                while let Some(pos) = unescaped[search_from..].find(ext) {
+                    let abs_ext = search_from + pos;
+                    let before = &unescaped[..abs_ext];
+                    if let Some(http_start) = before.rfind("http") {
+                        let candidate_tail = &unescaped[http_start..];
+                        let end = candidate_tail
+                            .find(['"', '\'', ' ', '<', '>', '\\', '\n', '\r'])
+                            .unwrap_or(candidate_tail.len());
+                        let media_url = candidate_tail[..end].to_string();
+                        if media_url.starts_with("http")
+                            && !extracted
+                                .iter()
+                                .any(|(u, _, _): &ResolvedCandidate| u == &media_url)
+                        {
+                            extracted.push((
+                                media_url,
+                                format!("Stream ({})", ext.trim_start_matches('.').to_uppercase()),
+                                vec![("Referer".to_string(), base_origin(&current))],
+                            ));
+                        }
+                    }
+                    search_from = abs_ext + ext.len();
+                    if extracted.len() >= 4 {
+                        break;
+                    }
+                }
+                if extracted.len() >= 4 {
+                    break;
+                }
+            }
+            if !extracted.is_empty() {
+                return Ok(extracted);
+            }
+        }
+    }
+
+    Err(format!("No playable stream found at {}", base_origin(&current)))
 }
 
 async fn resolve_gdflix(
@@ -360,7 +411,11 @@ async fn resolve_gdflix(
     }
 
     if out.is_empty() {
-        Err("No playable GDFlix mirrors found".to_string())
+        if html.contains("_cf_chl_opt") || html.contains("Just a moment") {
+            Err("GDFlix blocked by Cloudflare challenge".to_string())
+        } else {
+            Err("No playable GDFlix mirrors found".to_string())
+        }
     } else {
         Ok(out)
     }

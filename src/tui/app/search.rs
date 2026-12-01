@@ -231,6 +231,7 @@ impl App {
         &mut self,
         target: &crate::providers::addons::models::AddonCatalogTarget,
     ) -> RequestContext {
+        self.state.search_query.clear();
         self.state.active_search_request = self.state.active_search_request.wrapping_add(1);
         self.state.active_preview_request = self.state.active_preview_request.wrapping_add(1);
         self.state.is_homepage_mode = false;
