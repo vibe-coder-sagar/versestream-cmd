@@ -317,15 +317,26 @@ pub fn load_addons() -> Vec<InstalledAddon> {
         Vec::new()
     };
 
+    let mut modified = false;
     if !list.iter().any(|a| a.is_core()) {
         list.insert(0, InstalledAddon::cinemeta_default());
-        save_addons(&list);
+        modified = true;
     } else {
         for a in &mut list {
             if a.is_core() {
                 a.enabled = true;
             }
         }
+    }
+    if !list
+        .iter()
+        .any(|a| a.manifest_url == InstalledAddon::CNCVERSE_MANIFEST)
+    {
+        list.push(InstalledAddon::cncverse_default());
+        modified = true;
+    }
+    if modified {
+        save_addons(&list);
     }
     list
 }

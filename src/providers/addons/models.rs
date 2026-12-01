@@ -444,6 +444,8 @@ pub struct InstalledAddon {
 
 impl InstalledAddon {
     pub const CINEMETA_MANIFEST: &'static str = "https://v3-cinemeta.strem.io/manifest.json";
+    pub const CNCVERSE_MANIFEST: &'static str =
+        "https://cncverse.dpdns.org/u/p_0w1h8kl2m1r1eu/manifest.json";
 
     pub fn cinemeta_default() -> Self {
         Self {
@@ -457,6 +459,36 @@ impl InstalledAddon {
             provides_stream: false,
             id_prefixes: vec!["tt".to_string()],
             types: vec!["movie".to_string(), "series".to_string()],
+        }
+    }
+
+    pub fn cncverse_default() -> Self {
+        Self {
+            manifest_url: Self::CNCVERSE_MANIFEST.to_string(),
+            name: "CNCVerse Bridge · Main".to_string(),
+            version: Some("2.142.4467".to_string()),
+            description: Some("Cloudstream plugin bridge for Stremio — Developed by NivinCNC".to_string()),
+            enabled: true,
+            provides_catalog: true,
+            provides_meta: true,
+            provides_stream: true,
+            id_prefixes: vec![
+                "cnc:".to_string(),
+                "tt".to_string(),
+                "tmdb:".to_string(),
+                "tvdb:".to_string(),
+                "mal:".to_string(),
+                "kitsu:".to_string(),
+                "tvmaze:".to_string(),
+                "anilist:".to_string(),
+                "anidb:".to_string(),
+            ],
+            types: vec![
+                "movie".to_string(),
+                "series".to_string(),
+                "other".to_string(),
+                "tv".to_string(),
+            ],
         }
     }
 
