@@ -427,7 +427,7 @@ impl App {
         } else {
             // Seed default IPTV playlist on first run so Live TV works out of the box.
             self.state.tv_playlists = vec![
-                "https://raw.githubusercontent.com/drmlive/mix/main/jsyz.m3u8".to_string(),
+                "https://iptv-org.github.io/iptv/index.m3u".to_string(),
             ];
             self.save_tv_playlists();
         }
