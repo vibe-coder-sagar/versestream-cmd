@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_NAME="VerseStream"
-BIN_NAME="VerseStream"
+BIN_NAME="versestream"
 REPO="vibe-coder-sagar/versestream-cmd"
 DEFAULT_INSTALL_DIR="$HOME/.local/bin"
 
@@ -528,18 +528,41 @@ download_files() {
 }
 
 if ! run_spinner "[2/4] Downloading $FILE" download_files; then
-    log_warn "Precompiled archive $FILE not available for this release; checking cargo source install..."
+    log_warn "Precompiled archive $FILE not available for this release; falling back to source build..."
+    if [ "$IS_TERMUX" -eq 1 ]; then
+        if ! command -v cargo >/dev/null 2>&1 || ! command -v clang >/dev/null 2>&1 || ! command -v git >/dev/null 2>&1; then
+            log_step "Installing build dependencies on Termux (rust, clang, git)..."
+            pkg update -y && pkg install -y rust clang git || {
+                log_error "Failed to install rust/clang/git on Termux."
+                exit 1
+            }
+        fi
+        log_step "Building VerseStream from source on Termux (this may take a few minutes)..."
+        if cargo install --git "https://github.com/$REPO" --locked --force; then
+            mkdir -p "$INSTALL_DIR"
+            cp -f "$HOME/.cargo/bin/$BIN_NAME" "$INSTALL_DIR/$BIN_NAME"
+            chmod 755 "$INSTALL_DIR/$BIN_NAME"
+            log_success "VerseStream installed to $INSTALL_DIR/$BIN_NAME! Run '$BIN_NAME' to start."
+            exit 0
+        fi
+        log_error "Source build failed on Termux."
+        exit 1
+    fi
+
     if command -v cargo >/dev/null 2>&1; then
         log_step "Building VerseStream from source via cargo..."
-        cargo install --git "https://github.com/$REPO" --locked && exit 0
+        if cargo install --git "https://github.com/$REPO" --locked --force; then
+            mkdir -p "$INSTALL_DIR"
+            cp -f "$HOME/.cargo/bin/$BIN_NAME" "$INSTALL_DIR/$BIN_NAME"
+            chmod 755 "$INSTALL_DIR/$BIN_NAME"
+            log_success "VerseStream installed to $INSTALL_DIR/$BIN_NAME! Run '$BIN_NAME' to start."
+            exit 0
+        fi
     fi
-    if [ "$IS_TERMUX" -eq 1 ]; then
-        printf "  To install from source on Termux:\n" >&2
-        printf "    %bpkg install -y rust clang && cargo install --git https://github.com/%s --locked%b\n\n" "$C_BOLD" "$REPO" "$C_RESET" >&2
-    else
-        printf "  To install from source (requires Rust/Cargo):\n" >&2
-        printf "    %bcargo install --git https://github.com/%s --locked%b\n\n" "$C_BOLD" "$REPO" "$C_RESET" >&2
-    fi
+
+    printf "  To install from source (requires Rust/Cargo + Git):\n" >&2
+    printf "    %bcurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh%b\n" "$C_BOLD" "$C_RESET" >&2
+    printf "    %bcargo install --git https://github.com/%s --locked%b\n\n" "$C_BOLD" "$REPO" "$C_RESET" >&2
     exit 1
 fi
 log_success "[2/4] Downloaded $FILE"
