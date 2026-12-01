@@ -328,12 +328,18 @@ pub fn load_addons() -> Vec<InstalledAddon> {
             }
         }
     }
-    if !list
-        .iter()
-        .any(|a| a.manifest_url == InstalledAddon::CNCVERSE_MANIFEST)
-    {
-        list.push(InstalledAddon::cncverse_default());
-        modified = true;
+    for default_addon in [
+        InstalledAddon::cncverse_default(),
+        InstalledAddon::scplus_default(),
+        InstalledAddon::streaming_catalogs_default(),
+    ] {
+        if !list
+            .iter()
+            .any(|a| a.manifest_url == default_addon.manifest_url)
+        {
+            list.push(default_addon);
+            modified = true;
+        }
     }
     if modified {
         save_addons(&list);

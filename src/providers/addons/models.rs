@@ -446,6 +446,9 @@ impl InstalledAddon {
     pub const CINEMETA_MANIFEST: &'static str = "https://v3-cinemeta.strem.io/manifest.json";
     pub const CNCVERSE_MANIFEST: &'static str =
         "https://cncverse.dpdns.org/u/p_0w1h8kl2m1r1eu/manifest.json";
+    pub const SCPLUS_MANIFEST: &'static str = "https://scplus.duckdns.org/manifest.json";
+    pub const STREAMING_CATALOGS_MANIFEST: &'static str =
+        "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json";
 
     pub fn cinemeta_default() -> Self {
         Self {
@@ -489,6 +492,46 @@ impl InstalledAddon {
                 "other".to_string(),
                 "tv".to_string(),
             ],
+        }
+    }
+
+    pub fn scplus_default() -> Self {
+        Self {
+            manifest_url: Self::SCPLUS_MANIFEST.to_string(),
+            name: "Streaming Catalogs Plus".to_string(),
+            version: Some("5.2.0".to_string()),
+            description: Some(
+                "Streaming Catalog Plus organizes general movies and series by platform (Netflix, Disney+, Prime Video, HBO Max, SkyShowtime and Crunchyroll)."
+                    .to_string(),
+            ),
+            enabled: true,
+            provides_catalog: true,
+            provides_meta: true,
+            provides_stream: false,
+            id_prefixes: vec![
+                "tt".to_string(),
+                "tmdb:movie:".to_string(),
+                "tmdb:series:".to_string(),
+            ],
+            types: vec!["movie".to_string(), "series".to_string()],
+        }
+    }
+
+    pub fn streaming_catalogs_default() -> Self {
+        Self {
+            manifest_url: Self::STREAMING_CATALOGS_MANIFEST.to_string(),
+            name: "Streaming Catalogs".to_string(),
+            version: Some("1.1.1".to_string()),
+            description: Some(
+                "Trending movies and series on Netflix, HBO Max, Disney+, Apple TV+ and more."
+                    .to_string(),
+            ),
+            enabled: true,
+            provides_catalog: true,
+            provides_meta: false,
+            provides_stream: false,
+            id_prefixes: vec!["tt".to_string()],
+            types: vec!["movie".to_string(), "series".to_string()],
         }
     }
 
